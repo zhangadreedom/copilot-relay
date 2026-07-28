@@ -1,0 +1,107 @@
+/* Copilot Relay — design tokens.
+   Single light theme by design: this is a daytime work tool, and the
+   waiting/status colours are tuned for a light ground. */
+
+:root {
+  color-scheme: light;
+
+  /* neutrals — cool-biased so they sit under the petrol accent */
+  --paper: #f1f4f3;
+  --card: #ffffff;
+  --ink: #141b1d;
+  --ink-2: #566165;
+  --ink-3: #869092;
+  --line: #e1e7e6;
+  --line-2: #edf1f0;
+
+  /* accent */
+  --accent: #11637c;
+  --accent-deep: #0b4a5e;
+  --accent-wash: #e4f0f4;
+
+  /* semantic — kept clear of the accent hue */
+  --amber: #8a5206;
+  --amber-wash: #fcf0dc;
+  --grass: #196b3d;
+  --grass-wash: #e3f1e8;
+  --rose: #9e2b2b;
+  --rose-wash: #fae6e5;
+
+  --shadow-sm: 0 1px 2px rgba(20, 27, 29, 0.05);
+  --shadow: 0 1px 2px rgba(20, 27, 29, 0.05), 0 12px 32px -14px rgba(20, 27, 29, 0.18);
+  --shadow-pop: 0 2px 8px rgba(20, 27, 29, 0.08), 0 24px 48px -20px rgba(20, 27, 29, 0.28);
+
+  --sans: ui-sans-serif, -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui,
+    "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  --r-sm: 6px;
+  --r: 9px;
+  --r-lg: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d3dbda;
+  border-radius: 5px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bcc6c5;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
